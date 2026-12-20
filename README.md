@@ -22,6 +22,7 @@ TripMate AI is a multi-agent AI travel planning web application built with **Lan
   - Markdown rendering via `marked.js`
   - One-click **Copy** and **Download PDF** (`ai-travel-plan.pdf` via `html2pdf.js`)
   - Automatic `thread_id` persistence in browser `localStorage`
+- **Docker Support**: Includes a `Dockerfile` and `.dockerignore` for containerized deployment.
 
 ---
 
@@ -56,6 +57,8 @@ TripMate-AI-Travel-Planner-with-LangGraph/
 ├── backend.py             # LangGraph StateGraph, agents, LLM config, and PostgreSQL checkpointer
 ├── test.py                # Simple CLI script for testing run_travel_agent
 ├── requirements.txt       # Python dependencies
+├── Dockerfile             # Container image definition (Python 3.11 slim + Uvicorn on port 8000)
+├── .dockerignore          # Files/directories excluded from Docker build context
 ├── LICENSE                # Apache License 2.0
 ├── tools/
 │   ├── __init__.py
@@ -77,6 +80,7 @@ TripMate-AI-Travel-Planner-with-LangGraph/
 - **Database / Checkpointer**: PostgreSQL, `psycopg`, `langgraph-checkpoint-postgres`
 - **External APIs & Data**: `tavily-python`, `requests`, `airportsdata`, `pycountry`
 - **Frontend**: HTML, CSS, Vanilla JavaScript, `marked.js`, `html2pdf.js`
+- **Containerization**: Docker (`python:3.11-slim`)
 
 ---
 
@@ -129,7 +133,9 @@ DEFAULT_ORIGIN_IATA=DAC
 
 ## 🚀 Running the Application
 
-### Start the FastAPI web app
+### Option 1: Run Locally
+
+Start the FastAPI web app:
 
 ```bash
 python app.py
@@ -147,7 +153,23 @@ Open your browser and visit:
 - **Health Check**: `http://127.0.0.1:8000/health`
 - **API Docs**: `http://127.0.0.1:8000/docs`
 
-### Run via CLI (`test.py`)
+### Option 2: Run with Docker
+
+Build the Docker image:
+
+```bash
+docker build -t tripmate-ai .
+```
+
+Run the container (passing your `.env` file):
+
+```bash
+docker run -p 8000:8000 --env-file .env tripmate-ai
+```
+
+Then visit `http://127.0.0.1:8000/` in your browser.
+
+### Option 3: Run via CLI (`test.py`)
 
 ```bash
 python test.py
