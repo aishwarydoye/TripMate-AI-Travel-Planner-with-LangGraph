@@ -123,8 +123,8 @@ DATABASE_URL=postgresql://user:password@host:port/dbname
 TAVILY_API_KEY=your_tavily_api_key
 AVIATIONSTACK_API_KEY=your_aviationstack_api_key
 
-# Optional: Default origin airport IATA code when only destination is specified (defaults to DAC)
-DEFAULT_ORIGIN_IATA=DAC
+# Optional: Default origin airport IATA code when only destination is specified (defaults to STV - Surat, India)
+DEFAULT_ORIGIN_IATA=STV
 ```
 
 > **Note**: `backend.py` automatically appends `sslmode=require` to `DATABASE_URL` if not already present, and initializes the LangGraph checkpoint tables on startup via `checkpointer.setup()`.
@@ -186,7 +186,7 @@ Generate a travel plan for a user query.
 **Request Body:**
 ```json
 {
-  "message": "Plan a complete 7 days Japan trip from Bangladesh under 2 lakhs.",
+  "message": "Plan a complete 7 days Japan trip from India under 2 lakhs.",
   "thread_id": null
 }
 ```
